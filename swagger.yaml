@@ -1,0 +1,145 @@
+openapi: 3.0.3
+info:
+  title: Vehicles API
+  description: API for vehicle registry management
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+
+  /vehicles:
+    get:
+      summary: Get all vehicles
+      operationId: getVehicles
+      responses:
+        "200":
+          description: List of vehicles
+          content:
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/ListRegistration"
+
+    post:
+      summary: Create a vehicle registry
+      operationId: createVehicle
+      requestBody:
+        required: true
+        content:
+          application/xml:
+            schema:
+              $ref: "#/components/schemas/RegistrationFormDto"
+      responses:
+        "200":
+          description: Vehicle created
+          content:
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/RegistrationFormDto"
+
+  /vehicles/{id}:
+    get:
+      summary: Get vehicle by ID
+      operationId: getVehicleById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vehicle found
+          content:
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/RegistrationFormDto"
+
+    put:
+      summary: Update vehicle by ID
+      operationId: updateVehicle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/xml:
+            schema:
+              $ref: "#/components/schemas/RegistrationFormDto"
+      responses:
+        "200":
+          description: Vehicle updated
+          content:
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/RegistrationFormDto"
+
+    delete:
+      summary: Delete vehicle by ID
+      operationId: deleteVehicle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Vehicle deleted
+
+components:
+
+  schemas:
+
+    RegistrationFormDto:
+      type: object
+      xml:
+        name: RegistrationFormDto
+      properties:
+        id:
+          type: string
+          xml:
+            name: id
+        plate:
+          type: string
+          xml:
+            name: plate
+        year:
+          type: string
+          xml:
+            name: year
+        model:
+          type: string
+          xml:
+            name: model
+        automaker:
+          type: string
+          xml:
+            name: automaker
+        transmission:
+          type: integer
+          xml:
+            name: transmission
+      required:
+        - year
+        - model
+        - automaker
+        - transmission
+
+    ListRegistration:
+      type: object
+      xml:
+        name: ListRegistration
+      properties:
+        RegistrationFormDto:
+          type: array
+          items:
+            $ref: "#/components/schemas/RegistrationFormDto"
+          xml:
+            name: RegistrationFormDto
+            wrapped: true
